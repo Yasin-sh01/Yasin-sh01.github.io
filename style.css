@@ -1,0 +1,76 @@
+
+        /* تنظیمات پایه و فونت پویا بر اساس زبان */
+        body {
+            background-color: #08090d;
+            color: #f8fafc;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        html[lang="fa"] body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272b38;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* افکت شیشه‌ای بسیار ظریف و مینیمال */
+        .minimal-glass {
+            background: rgba(17, 19, 26, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .minimal-card {
+            background: rgba(17, 19, 26, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease;
+        }
+
+        .minimal-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(23, 26, 36, 0.75);
+        }
+
+        /* قاب ظریف و مدرن عکس پروفایل */
+        .avatar-glow {
+            box-shadow: 0 0 60px -15px rgba(56, 189, 248, 0.25);
+        }
+
+        /* انیمیشن نرم ظاهر شدن هنگام اسکرول */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* خط چشمک‌زن تایپ */
+        .cursor-blink::after {
+            content: '_';
+            color: #38bdf8;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
