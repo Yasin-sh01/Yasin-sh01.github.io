@@ -46,6 +46,17 @@ tailwind.config = {
                 demoUrl: 'https://packages-ai-3.onrender.com/',
                 codeUrl: 'https://github.com/Yasin-sh01/Packages-AI.git'
             },
+            {
+                id: 3,
+                category: 'fullstack',
+                title: 'morrow(Shop)',
+                desc: 'A modern Amazon-style e-commerce platform featuring AI-powered translations in six languages, delivering a seamless multilingual shopping experience worldwide.',
+                tags: ['Django', 'Python', 'HTML/CSS', 'JS', 'API'],
+                icon: 'ph-storefront',
+                image: 'phone.jpg',
+                demoUrl: 'https://shop-2-neoo.onrender.com/',
+                codeUrl: 'https://github.com/Yasin-sh01/Shop.git'
+            },
             
         ];
 
