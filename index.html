@@ -3,61 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Creative Developer & Designer</title>
+    <title>Portfolio | Yasin Shahbazi Azad</title>
     
-    <!-- فونت‌های انگلیسی (Inter / Plus Jakarta Sans) و فارسی (Vazirmatn) -->
+    <!-- Plus Jakarta Sans Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- آیکون‌های مینیمال Phosphor -->
+    <!-- Phosphor Minimal Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="script.js"></script>
     <link rel="stylesheet" href="style.css">
+    
+   
+    
 
     
 </head>
 <body class="antialiased selection:bg-sky-400/20 selection:text-sky-200">
 
-    <!-- نور محیطی بسیار نرم و مینیمال در بالای صفحه -->
+    <!-- Soft ambient top glow -->
     <div class="fixed top-[-20%] left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-sky-500/[0.07] rounded-full blur-[130px] pointer-events-none z-0"></div>
 
-    <!-- هدر مینیمال شناور -->
+    <!-- Minimal floating header -->
     <header class="fixed top-5 inset-x-0 z-40 px-4">
         <nav class="max-w-5xl mx-auto minimal-glass rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl shadow-black/40">
-            <!-- نام / برند -->
+            <!-- Brand -->
             <a href="#hero" class="flex items-center gap-2.5 text-sm font-bold tracking-tight text-white">
                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                <span data-i18n="brand">Portfolio.</span>
+                <span>Portfolio.</span>
             </a>
 
-            <!-- لینک‌های منو (دسکتاپ) -->
+            <!-- Desktop Navigation Links -->
             <div class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-400">
-                <a href="#about" data-i18n="navAbout" class="hover:text-white transition-colors">About</a>
-                <a href="#projects" data-i18n="navProjects" class="hover:text-white transition-colors">Work</a>
-                <a href="#skills" data-i18n="navSkills" class="hover:text-white transition-colors">Stack</a>
-                <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">Contact</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#projects" class="hover:text-white transition-colors">Work</a>
+                <a href="#skills" class="hover:text-white transition-colors">Stack</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
             </div>
 
-            <!-- دکمه تغییر زبان، ورود/خروج ادمین و دکمه منوی موبایل -->
+            <!-- Mobile Menu Button -->
             <div class="flex items-center gap-2">
-                <button id="admin-nav-btn" type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-slate-300 transition-all active:scale-95" title="Admin Panel">
-                    <i id="admin-lock-icon" class="ph ph-lock-simple text-slate-400 text-sm"></i>
-                    <span id="admin-nav-label" data-i18n="navAdmin">Admin</span>
-                </button>
-
-                <button id="admin-logout-header-btn" type="button" onclick="logoutAdmin()" class="hidden items-center gap-1 px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/25 text-xs font-semibold text-rose-300 transition-all active:scale-95" title="Logout">
-                    <i class="ph ph-sign-out text-sm"></i>
-                    <span data-i18n="btnLogout">Logout</span>
-                </button>
-
-                <button id="lang-toggle" type="button" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-all active:scale-95">
-                    <i class="ph ph-globe text-sky-400 text-sm"></i>
-                    <span id="lang-label">فارسی</span>
-                </button>
+                <a href="#contact" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-all">
+                    <span>Hire Me</span>
+                    <i class="ph-bold ph-arrow-up-right text-sky-400 text-xs"></i>
+                </a>
 
                 <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden p-2 rounded-full hover:bg-white/10 text-slate-300 transition">
                     <i class="ph ph-list text-lg"></i>
@@ -65,30 +57,30 @@
             </div>
         </nav>
 
-        <!-- منوی موبایل -->
+        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 minimal-glass rounded-2xl p-3 flex-col gap-1 text-xs font-medium text-slate-300">
-            <a href="#about" data-i18n="navAbout" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">About</a>
-            <a href="#projects" data-i18n="navProjects" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Work</a>
-            <a href="#skills" data-i18n="navSkills" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Stack</a>
-            <a href="#contact" data-i18n="navContact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Contact</a>
+            <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">About</a>
+            <a href="#projects" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Work</a>
+            <a href="#skills" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Stack</a>
+            <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Contact</a>
         </div>
     </header>
 
     <main class="relative z-10 max-w-5xl mx-auto px-5">
         
-        <!-- بخش معرفی اصلی (Hero Section) -->
+        <!-- Hero Section -->
         <section id="hero" class="min-h-[92vh] flex items-center pt-28 pb-16">
             <div class="w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12">
                 
-                <!-- متن معرفی -->
+                <!-- Intro Text -->
                 <div class="flex-1 text-center md:text-start space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs text-slate-300">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span data-i18n="statusBadge">Available for new projects</span>
+                        <span>Available for new projects</span>
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-                        <span data-i18n="greeting">Hi, I'm</span>
+                        <span>Hi, I'm</span>
                         <span id="hero-name" class="text-sky-400">Yasin Shahbazi Azad</span><span class="text-sky-400">.</span>
                     </h1>
 
@@ -96,35 +88,30 @@
                         <span id="typing-text" class="cursor-blink"></span>
                     </p>
 
-                    <p data-i18n="heroBio" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto md:mx-0">
-                        I design and build clean, fast, and AI-powered web applications. Focused on minimalist UI/UX aesthetics, smooth interactions, and solid Python & Django architecture.
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto md:mx-0">
+                        I design and build clean, fast, and AI-powered web applications. Focused on minimalist UI/UX aesthetics, smooth interactions, and solid Python &amp; Django architecture.
                     </p>
 
-                    <!-- دکمه‌های ساده و شیک -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
                         <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-base font-bold text-xs sm:text-sm hover:bg-slate-200 transition-all">
-                            <span data-i18n="ctaWork">View Selected Work</span>
-                            <i class="ph-bold ph-arrow-up-right text-sm rtl:rotate-[-90deg]"></i>
+                            <span>View Selected Work</span>
+                            <i class="ph-bold ph-arrow-up-right text-sm"></i>
                         </a>
-                        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-full minimal-card text-slate-200 hover:text-white font-semibold text-xs sm:text-sm">
+                        <a href="https://t.me/Yasin_azad" class="inline-flex items-center gap-2 px-5 py-3 rounded-full minimal-card text-slate-200 hover:text-white font-semibold text-xs sm:text-sm">
                             <i class="ph ph-paper-plane-tilt text-sky-400"></i>
-                            <span data-i18n="ctaContact">Get in Touch</span>
+                            <span>Get in Touch</span>
                         </a>
-                        <!-- دکمه سریع پنل مدیریت (فقط پس از لاگین نمایش داده می‌شود) -->
-                        <button id="hero-admin-btn" onclick="openAdminModal()" class="hidden inline-flex items-center gap-2 px-5 py-3 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 hover:bg-sky-500/25 font-semibold text-xs sm:text-sm transition">
-                            <i class="ph ph-sliders-horizontal"></i>
-                            <span data-i18n="ctaManage">Manage Portfolio</span>
-                        </button>
                     </div>
                 </div>
 
-                <!-- بخش عکس پروفایل مینیمال (کنترل آپلود فقط در پنل ادمین) -->
+                <!-- Minimal Profile Photo -->
                 <div class="flex flex-col items-center">
                     <div class="relative group">
                         <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full p-1 bg-gradient-to-b from-white/20 to-white/[0.02] avatar-glow">
                             <div class="w-full h-full rounded-full overflow-hidden bg-surface relative">
                                 <img id="profile-image" 
-                                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                                     src="profile.jpg" 
                                      onerror="this.src='https://placehold.co/600x600/11131a/38bdf8?text=Yasin'"
                                      alt="Yasin Shahbazi Azad" 
                                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -136,32 +123,32 @@
             </div>
         </section>
 
-        <!-- خط جداکننده ظریف -->
+        <!-- Subtle Divider -->
         <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
-        <!-- بخش درباره من (About) -->
+        <!-- About Section -->
         <section id="about" class="py-20 reveal">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div class="md:col-span-4">
-                    <span data-i18n="aboutLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">About</span>
-                    <h2 data-i18n="aboutTitle" class="text-2xl sm:text-3xl font-bold text-white mt-2">Simplicity meets functionality.</h2>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">About</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Simplicity meets functionality.</h2>
                 </div>
                 <div class="md:col-span-8 space-y-5 text-slate-400 text-sm sm:text-base leading-relaxed">
-                    <p data-i18n="aboutDesc">
+                    <p>
                         I am a web developer and UI designer passionate about crafting minimalist interfaces backed by reliable engineering. Every line of code and pixel is placed with purpose to ensure speed, clarity, and an effortless user experience across all devices.
                     </p>
                     <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.07]">
                         <div>
-                            <div class="text-xl sm:text-2xl font-bold text-white" data-i18n="stat1Num">25+</div>
-                            <div class="text-xs text-slate-500 mt-1" data-i18n="stat1Label">Projects Completed</div>
+                            <div class="text-xl sm:text-2xl font-bold text-white">25+</div>
+                            <div class="text-xs text-slate-500 mt-1">Projects Completed</div>
                         </div>
                         <div>
-                            <div class="text-xl sm:text-2xl font-bold text-white" data-i18n="stat2Num">4+ Yrs</div>
-                            <div class="text-xs text-slate-500 mt-1" data-i18n="stat2Label">Experience</div>
+                            <div class="text-xl sm:text-2xl font-bold text-white">4+ Yrs</div>
+                            <div class="text-xs text-slate-500 mt-1">Experience</div>
                         </div>
                         <div>
-                            <div class="text-xl sm:text-2xl font-bold text-white" data-i18n="stat3Num">100%</div>
-                            <div class="text-xs text-slate-500 mt-1" data-i18n="stat3Label">Responsive Design</div>
+                            <div class="text-xl sm:text-2xl font-bold text-white">100%</div>
+                            <div class="text-xs text-slate-500 mt-1">Responsive Design</div>
                         </div>
                     </div>
                 </div>
@@ -170,35 +157,35 @@
 
         <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
-        <!-- بخش پروژه‌ها و سایت‌ها (Selected Work) -->
+        <!-- Selected Work Section -->
         <section id="projects" class="py-20 reveal">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
                 <div>
-                    <span data-i18n="workLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">Portfolio</span>
-                    <h2 data-i18n="workTitle" class="text-2xl sm:text-3xl font-bold text-white mt-2">Selected Websites & Projects</h2>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Portfolio</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Selected Websites &amp; Projects</h2>
                 </div>
 
-                <!-- فیلترهای ساده و مینیمال -->
+                <!-- Minimal Filter Buttons -->
                 <div class="flex flex-wrap items-center gap-1.5" id="filter-buttons">
-                    <button data-filter="all" data-i18n="filterAll" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-base transition">All</button>
-                    <button data-filter="fullstack" data-i18n="filterFullstack" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition">Full-Stack</button>
-                    <button data-filter="ui" data-i18n="filterUi" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition">UI / Web</button>
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-base transition">All</button>
+                    <button data-filter="fullstack" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition">Full-Stack</button>
+                    <button data-filter="ui" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition">UI / Web</button>
                 </div>
             </div>
 
-            <!-- گرید پروژه‌ها -->
+            <!-- Projects Grid -->
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- کارت‌ها توسط جاوااسکریپت ساخته می‌شوند -->
+                <!-- Rendered via JavaScript -->
             </div>
         </section>
 
         <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
-        <!-- بخش مهارت‌ها (Tech Stack) -->
+        <!-- Core Technologies Section -->
         <section id="skills" class="py-20 reveal">
             <div class="mb-10">
-                <span data-i18n="stackLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">Capabilities</span>
-                <h2 data-i18n="stackTitle" class="text-2xl sm:text-3xl font-bold text-white mt-2">Core Technologies</h2>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Capabilities</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Core Technologies</h2>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -228,42 +215,42 @@
                 </div>
                 <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
                     <i class="ph ph-git-branch text-2xl text-rose-400"></i>
-                    <span class="text-xs font-semibold text-slate-200">Git & GitHub</span>
+                    <span class="text-xs font-semibold text-slate-200">Git &amp; GitHub</span>
                 </div>
                 <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
                     <i class="ph ph-sparkle text-2xl text-violet-400"></i>
-                    <span class="text-xs font-semibold text-slate-200">AI & LLMs</span>
+                    <span class="text-xs font-semibold text-slate-200">AI &amp; LLMs</span>
                 </div>
             </div>
         </section>
 
         <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
-        <!-- بخش ارتباط با من (Contact) -->
+        <!-- Contact Section -->
         <section id="contact" class="py-20 reveal">
             <div class="minimal-glass rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <div class="space-y-3 max-w-md">
-                    <span data-i18n="contactLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">Get in Touch</span>
-                    <h2 data-i18n="contactTitle" class="text-2xl sm:text-3xl font-bold text-white">Let's build something great together.</h2>
-                    <p data-i18n="contactDesc" class="text-sm text-slate-400 leading-relaxed">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Get in Touch</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Let's build something great together.</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed">
                         Have a website or project in mind? Feel free to reach out directly via email or social channels.
                     </p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
                     <button onclick="copyEmail()" class="inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-white text-base font-bold text-xs sm:text-sm hover:bg-slate-200 transition">
-                        <span class="font-mono">hello@portfolio.dev</span>
+                        <span class="font-mono">azadyasin100@gmail.com</span>
                         <i class="ph-bold ph-copy text-base"></i>
                     </button>
 
                     <div class="flex items-center justify-center md:justify-end gap-2">
-                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
+                        <a href="https://github.com/Yasin-sh01" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
                             <i class="ph ph-github-logo text-lg"></i>
                         </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
+                        <a href="https://www.linkedin.com/in/yasin-sh01" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
                             <i class="ph ph-linkedin-logo text-lg"></i>
                         </a>
-                        <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
+                        <a href="https://t.me/Yasin_azad" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
                             <i class="ph ph-telegram-logo text-lg"></i>
                         </a>
                     </div>
@@ -272,15 +259,15 @@
         </section>
     </main>
 
-    <!-- فوتر مینیمال -->
+    <!-- Minimal Footer -->
     <footer class="border-t border-white/[0.06] py-8 px-5 text-center text-xs text-slate-500">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span data-i18n="footerText">Crafted with clean code & minimalist design.</span>
+            <span>Crafted with clean code &amp; minimalist design.</span>
             <span>© 2026</span>
         </div>
     </footer>
 
-    <!-- مودال جزئیات پروژه -->
+    <!-- Project Details Modal -->
     <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="minimal-glass rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-white/15">
             <button onclick="closePreviewModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
@@ -290,875 +277,27 @@
         </div>
     </div>
 
-    <!-- مودال ورود و پنل مدیریت اختصاصی ادمین -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-        <div class="minimal-glass rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-white/15 my-8">
-            <button onclick="closeAdminModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
-                <i class="ph ph-x text-lg"></i>
-            </button>
-
-            <!-- بخش ۱: فرم ورود ادمین (Login View) -->
-            <div id="admin-login-view" class="space-y-5">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400 text-xl">
-                        <i class="ph ph-shield-check"></i>
-                    </div>
-                    <div>
-                        <h3 data-i18n="adminLoginTitle" class="text-lg font-bold text-white">Admin Login</h3>
-                        <p data-i18n="adminLoginSub" class="text-xs text-slate-400">Enter your credentials to manage portfolio.</p>
-                    </div>
-                </div>
-
-                <form id="admin-login-form" class="space-y-4">
-                    <div>
-                        <label data-i18n="fieldUsername" class="block text-xs font-medium text-slate-300 mb-1.5">Username</label>
-                        <input type="text" id="admin-username" required autocomplete="username" placeholder="yasin" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                    </div>
-                    <div>
-                        <label data-i18n="fieldPassword" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
-                        <input type="password" id="admin-password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                    </div>
-                    <p id="login-error-msg" class="hidden text-xs text-rose-400 font-medium"></p>
-
-                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-[11px] text-slate-400 flex items-center justify-between">
-                        <span data-i18n="demoCredsLabel">Default credentials (editable in code):</span>
-                        
-                    </div>
-
-                    <button type="submit" data-i18n="btnLogin" class="w-full py-3 rounded-xl bg-white text-base font-bold text-xs hover:bg-slate-200 transition">
-                        Sign In to Dashboard
-                    </button>
-                </form>
-            </div>
-
-            <!-- بخش ۲: داشبورد مدیریت (Dashboard View - فقط پس از ورود موفق) -->
-            <div id="admin-dashboard-view" class="hidden space-y-5">
-                <div class="flex items-center justify-between pe-10">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 mb-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            <span data-i18n="adminAuthenticated">Authenticated as Yasin</span>
-                        </div>
-                        <h3 data-i18n="adminDashTitle" class="text-lg font-bold text-white">Portfolio Dashboard</h3>
-                    </div>
-                    <button onclick="logoutAdmin()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 text-xs font-semibold transition">
-                        <i class="ph ph-sign-out"></i>
-                        <span data-i18n="btnLogout">Logout</span>
-                    </button>
-                </div>
-
-                <!-- تب‌های پنل ادمین -->
-                <div class="flex gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-                    <button type="button" onclick="switchAdminTab('add')" id="tab-btn-add" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white text-base transition" data-i18n="tabAddProj">Add Project</button>
-                    <button type="button" onclick="switchAdminTab('manage')" id="tab-btn-manage" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition" data-i18n="tabManageList">Manage & Profile</button>
-                </div>
-
-                <!-- تب ۱: فرم افزودن پروژه جدید همراه با لینک سورس کد -->
-                <form id="add-project-form" class="space-y-3.5">
-                    <div>
-                        <label data-i18n="fieldTitle" class="block text-xs font-medium text-slate-300 mb-1">Project Title</label>
-                        <input type="text" id="proj-title" required placeholder="e.g. Django AI Platform" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label data-i18n="fieldCat" class="block text-xs font-medium text-slate-300 mb-1">Category</label>
-                            <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                                <option value="fullstack" data-i18n="filterFullstack">Full-Stack</option>
-                                <option value="ui" data-i18n="filterUi">UI / Web</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label data-i18n="fieldTags" class="block text-xs font-medium text-slate-300 mb-1">Tech Stack</label>
-                            <input type="text" id="proj-tags" required placeholder="Python, Django, JS" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                        </div>
-                    </div>
-                    <div>
-                        <label data-i18n="fieldDesc" class="block text-xs font-medium text-slate-300 mb-1">Short Description</label>
-                        <textarea id="proj-desc" rows="2" required placeholder="Briefly describe what you built..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs resize-none"></textarea>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label data-i18n="fieldUrl" class="block text-xs font-medium text-slate-300 mb-1">Live Website URL</label>
-                            <input type="url" id="proj-link" placeholder="https://myproject.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                        </div>
-                        <div>
-                            <label data-i18n="fieldSourceUrl" class="block text-xs font-medium text-slate-300 mb-1">Source Code URL (GitHub)</label>
-                            <input type="url" id="proj-source-link" placeholder="https://github.com/user/repo" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                        </div>
-                    </div>
-                    <div>
-                        <label data-i18n="fieldImage" class="block text-xs font-medium text-slate-300 mb-1">Project Preview Image</label>
-                        <div class="flex items-center gap-2">
-                            <label for="proj-image-file" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-slate-200 cursor-pointer transition">
-                                <i class="ph ph-image text-sky-400"></i>
-                                <span data-i18n="btnUploadImg">Upload</span>
-                            </label>
-                            <input type="file" id="proj-image-file" accept="image/*" class="hidden">
-                            <input type="url" id="proj-image-url" data-i18n-placeholder="placeholderImgUrl" placeholder="Or paste image URL..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
-                        </div>
-                        <div id="proj-image-preview-box" class="hidden mt-2 relative h-24 rounded-xl overflow-hidden border border-white/10">
-                            <img id="proj-image-preview" src="" alt="Preview" class="w-full h-full object-cover">
-                            <button type="button" onclick="clearProjectImageUpload()" class="absolute top-1.5 end-1.5 w-6 h-6 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-black transition">
-                                <i class="ph ph-x text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" data-i18n="btnSaveProj" class="w-full py-2.5 rounded-xl bg-white text-base font-bold text-xs hover:bg-slate-200 transition mt-2">
-                        Publish Project
-                    </button>
-                </form>
-
-                <!-- تب ۲: تغییر عکس پروفایل و مدیریت/حذف پروژه‌های موجود -->
-                <div id="admin-manage-tab" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between gap-4">
-                        <div>
-                            <h4 data-i18n="profileSettingsTitle" class="text-xs font-bold text-white">Profile Photo</h4>
-                            <p data-i18n="profileSettingsSub" class="text-[11px] text-slate-400 mt-0.5">Update your main avatar image.</p>
-                        </div>
-                        <label for="profile-upload-input" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 hover:bg-sky-500/25 text-xs font-semibold cursor-pointer transition">
-                            <i class="ph ph-camera"></i>
-                            <span data-i18n="uploadBtn">Change Photo</span>
-                        </label>
-                        <input type="file" id="profile-upload-input" accept="image/*" class="hidden">
-                    </div>
-
-                    <div>
-                        <h4 data-i18n="existingProjectsTitle" class="text-xs font-bold text-slate-300 mb-2.5">Published Projects</h4>
-                        <div id="admin-projects-list" class="space-y-2 max-h-56 overflow-y-auto pe-1">
-                            <!-- لیست پروژه‌ها برای مدیریت/حذف -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- اعلان Toast مینیمال -->
+    <!-- Minimal Toast Notification -->
     <div id="toast" class="fixed bottom-6 end-6 z-50 translate-y-20 opacity-0 transition-all duration-300 minimal-glass px-4 py-3 rounded-full border border-white/15 flex items-center gap-2.5 shadow-xl">
         <span class="w-2 h-2 rounded-full bg-sky-400"></span>
         <span id="toast-message" class="text-xs font-semibold text-white">Done</span>
     </div>
+    
 
-    <script>
-        // ==========================================
-        // ۱. دیکشنری دوزبانه (انگلیسی پیش‌فرض و فارسی)
-        // ==========================================
-        let currentLang = 'en';
-
-        const translations = {
-            en: {
-                langSwitch: 'فارسی',
-                brand: 'Portfolio.',
-                navAbout: 'About',
-                navProjects: 'Work',
-                navSkills: 'Stack',
-                navContact: 'Contact',
-                navAdmin: 'Admin',
-                navDashboard: 'Dashboard',
-                statusBadge: 'Available for new projects',
-                greeting: "Hi, I'm",
-                defaultName: 'Yasin Shahbazi Azad',
-                heroBio: 'I design and build clean, fast, and AI-powered web applications. Focused on minimalist UI/UX aesthetics, smooth interactions, and solid Python & Django architecture.',
-                ctaWork: 'View Selected Work',
-                ctaContact: 'Get in Touch',
-                ctaManage: 'Manage Portfolio',
-                uploadBtn: 'Change Photo',
-                aboutLabel: 'About',
-                aboutTitle: 'Simplicity meets functionality.',
-                aboutDesc: 'I am a web developer and UI designer passionate about crafting minimalist interfaces backed by reliable engineering. Every line of code and pixel is placed with purpose to ensure speed, clarity, and an effortless user experience across all devices.',
-                stat1Num: '25+',
-                stat1Label: 'Projects Completed',
-                stat2Num: '4+ Yrs',
-                stat2Label: 'Experience',
-                stat3Num: '100%',
-                stat3Label: 'Responsive Design',
-                workLabel: 'Portfolio',
-                workTitle: 'Selected Websites & Projects',
-                filterAll: 'All',
-                filterFullstack: 'Full-Stack',
-                filterUi: 'UI / Web',
-                stackLabel: 'Capabilities',
-                stackTitle: 'Core Technologies',
-                contactLabel: 'Get in Touch',
-                contactTitle: "Let's build something great together.",
-                contactDesc: 'Have a website or project in mind? Feel free to reach out directly via email or social channels.',
-                footerText: 'Crafted with clean code & minimalist design.',
-                adminLoginTitle: 'Admin Login',
-                adminLoginSub: 'Enter your credentials to manage portfolio.',
-                fieldUsername: 'Username',
-                fieldPassword: 'Password',
-                demoCredsLabel: 'Default credentials (editable in code):',
-                btnLogin: 'Sign In to Dashboard',
-                loginError: 'Invalid username or password.',
-                adminAuthenticated: 'Authenticated as Yasin',
-                adminDashTitle: 'Portfolio Dashboard',
-                btnLogout: 'Logout',
-                tabAddProj: 'Add Project',
-                tabManageList: 'Manage & Profile',
-                fieldTitle: 'Project Title',
-                fieldCat: 'Category',
-                fieldDesc: 'Short Description',
-                fieldTags: 'Tech Stack',
-                fieldUrl: 'Live Website URL',
-                fieldSourceUrl: 'Source Code URL (GitHub)',
-                fieldImage: 'Project Preview Image',
-                btnUploadImg: 'Upload',
-                placeholderImgUrl: 'Or paste image URL...',
-                btnSaveProj: 'Publish Project',
-                profileSettingsTitle: 'Profile Photo',
-                profileSettingsSub: 'Update your main avatar image.',
-                existingProjectsTitle: 'Published Projects',
-                btnDetails: 'Details',
-                btnLiveDemo: 'Visit Live Website',
-                btnSource: 'Source Code',
-                toastPhoto: 'Profile photo updated!',
-                toastEmail: 'Email copied to clipboard!',
-                toastProjAdded: 'Project published to portfolio!',
-                toastProjDeleted: 'Project removed.',
-                toastLoginSuccess: 'Welcome back, Yasin!',
-                toastLoggedOut: 'Logged out from admin panel.',
-                roles: [
-                    'Python & Django Developer',
-                    'UI/UX Designer',
-                    'AI & Web Solutions Engineer',
-                    'Frontend Web Developer'
-                ]
-            },
-            fa: {
-                langSwitch: 'English',
-                brand: 'پورتفولیو.',
-                navAbout: 'درباره من',
-                navProjects: 'نمونه‌کارها',
-                navSkills: 'مهارت‌ها',
-                navContact: 'تماس با من',
-                navAdmin: 'مدیریت',
-                navDashboard: 'پنل مدیریت',
-                statusBadge: 'آماده برای پروژه‌های جدید',
-                greeting: 'سلام، من',
-                defaultName: 'یاسین شهبازی آزاد',
-                heroBio: 'من وب‌اپلیکیشن‌های مدرن، سریع و مبتنی بر هوش مصنوعی طراحی و برنامه‌نویسی می‌کنم. تمرکز من بر طراحی رابط کاربری مینیمال (UI/UX) و توسعه بک‌اند با پایتون و جنگو است.',
-                ctaWork: 'مشاهده پروژه‌ها',
-                ctaContact: 'ارتباط با من',
-                ctaManage: 'مدیریت پورتفولیو',
-                uploadBtn: 'تغییر عکس',
-                aboutLabel: 'درباره من',
-                aboutTitle: 'ترکیب سادگی و کارایی بالا.',
-                aboutDesc: 'توسعه‌دهنده وب و طراح رابط کاربری هستم و به ساخت وب‌سایت‌های مینیمال با کدنویسی تمیز و مهندسی‌شده علاقه دارم. تمام جزئیات برای ارائه سرعت بالا و تجربه کاربری بی‌نقص در موبایل و دسکتاپ طراحی می‌شوند.',
-                stat1Num: '+۲۵',
-                stat1Label: 'پروژه موفق',
-                stat2Num: '+۴ سال',
-                stat2Label: 'تجربه کاری',
-                stat3Num: '۱۰۰٪',
-                stat3Label: 'طراحی واکنش‌گرا',
-                workLabel: 'گالری آثار',
-                workTitle: 'پروژه‌ها و وب‌سایت‌های منتخب',
-                filterAll: 'همه',
-                filterFullstack: 'فول‌استک',
-                filterUi: 'طراحی وب',
-                stackLabel: 'تخصص‌ها',
-                stackTitle: 'تکنولوژی‌های کلیدی',
-                contactLabel: 'ارتباط با من',
-                contactTitle: 'بیایید پروژه بعدی را با هم بسازیم.',
-                contactDesc: 'اگر ایده یا وب‌سایتی در ذهن دارید، از طریق ایمیل یا شبکه‌های اجتماعی با من در ارتباط باشید.',
-                footerText: 'طراحی شده با کدنویسی تمیز و سبک مینیمال.',
-                adminLoginTitle: 'ورود به پنل مدیریت',
-                adminLoginSub: 'برای افزودن یا مدیریت پروژه‌ها وارد شوید.',
-                fieldUsername: 'نام کاربری',
-                fieldPassword: 'رمز عبور',
-                demoCredsLabel: 'اطلاعات ورود پیش‌فرض (قابل تغییر در کد):',
-                btnLogin: 'ورود به داشبورد',
-                loginError: 'نام کاربری یا رمز عبور اشتباه است.',
-                adminAuthenticated: 'وارد شده با حساب یاسین',
-                adminDashTitle: 'داشبورد مدیریت پورتفولیو',
-                btnLogout: 'خروج',
-                tabAddProj: 'افزودن پروژه',
-                tabManageList: 'مدیریت و پروفایل',
-                fieldTitle: 'عنوان پروژه',
-                fieldCat: 'دسته‌بندی',
-                fieldDesc: 'توضیح کوتاه',
-                fieldTags: 'تکنولوژی‌ها',
-                fieldUrl: 'لینک مشاهده آنلاین سایت',
-                fieldSourceUrl: 'لینک سورس کد (GitHub)',
-                fieldImage: 'تصویر پیش‌نمایش پروژه',
-                btnUploadImg: 'آپلود عکس',
-                placeholderImgUrl: 'یا لینک عکس را وارد کنید...',
-                btnSaveProj: 'انتشار پروژه در سایت',
-                profileSettingsTitle: 'عکس پروفایل',
-                profileSettingsSub: 'تصویر اصلی پروفایل خود را تغییر دهید.',
-                existingProjectsTitle: 'پروژه‌های منتشر شده',
-                btnDetails: 'جزئیات',
-                btnLiveDemo: 'مشاهده آنلاین سایت',
-                btnSource: 'سورس کد',
-                toastPhoto: 'عکس پروفایل به‌روزرسانی شد!',
-                toastEmail: 'آدرس ایمیل کپی شد!',
-                toastProjAdded: 'پروژه جدید منتشر شد!',
-                toastProjDeleted: 'پروژه حذف شد.',
-                toastLoginSuccess: 'خوش آمدید یاسین!',
-                toastLoggedOut: 'از پنل مدیریت خارج شدید.',
-                roles: [
-                    'توسعه‌دهنده پایتون و جنگو',
-                    'طراح رابط و تجربه کاربری (UI/UX)',
-                    'توسعه‌دهنده وب و هوش مصنوعی (AI)',
-                    'برنامه‌نویس فرانت‌اند'
-                ]
-            }
-        };
-
-        // ==========================================
-        // ۲. تابع تغییر زبان بین انگلیسی و فارسی
-        // ==========================================
-        function applyLanguage(lang) {
-            currentLang = lang;
-            const htmlEl = document.documentElement;
-            const t = translations[lang];
-
-            htmlEl.setAttribute('lang', lang);
-            htmlEl.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (t[key] !== undefined) {
-                    el.textContent = t[key];
-                }
-            });
-
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (t[key] !== undefined) {
-                    el.setAttribute('placeholder', t[key]);
-                }
-            });
-
-            document.getElementById('lang-label').textContent = t.langSwitch;
-            updateAdminUIState();
-            renderProjects(currentFilter);
-
-            if (isAdminLoggedIn && !adminDashboardView.classList.contains('hidden')) {
-                renderAdminProjectsList();
-            }
-
-            roleIndex = 0;
-            charIndex = 0;
-            isDeleting = false;
-        }
-
-        function toggleLanguage() {
-            const nextLang = currentLang === 'en' ? 'fa' : 'en';
-            applyLanguage(nextLang);
-        }
-
-        // ==========================================
-        // ۳. داده‌های پیش‌فرض پروژه‌ها و تصاویر
-        // ==========================================
-        const defaultPreviews = {
-            ai: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80',
-            store: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
-            studio: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1000&q=80',
-            cms: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80'
-        };
-
-        const projectsData = [
-            {
-                id: 1,
-                category: 'fullstack',
-                title: { en: 'AI Content & Workflow Studio', fa: 'استودیو محتوا و گردش‌کار هوش مصنوعی' },
-                desc: {
-                    en: 'Web platform powered by Python, Django, and AI APIs for automated content generation and smart task pipelines.',
-                    fa: 'پلتفرم وب مبتنی بر پایتون، جنگو و API هوش مصنوعی برای تولید محتوای خودکار و مدیریت هوشمند فرآیندها.'
-                },
-                tags: ['Python', 'Django', 'AI', 'JavaScript'],
-                icon: 'ph-sparkle',
-                image: defaultPreviews.ai,
-                demoUrl: 'https://example.com',
-                codeUrl: 'https://github.com'
-            },
-            {
-                id: 2,
-                category: 'fullstack',
-                title: { en: 'Django Commerce & Analytics Hub', fa: 'فروشگاه و پنل تحلیلی جنگو' },
-                desc: {
-                    en: 'Full-stack e-commerce architecture with real-time order tracking, inventory control, and interactive charts.',
-                    fa: 'معماری فروشگاهی فول‌استک با پیگیری لحظه‌ای سفارش‌ها، مدیریت موجودی و نمودارهای تحلیلی تعاملی.'
-                },
-                tags: ['Django', 'Python', 'HTML/CSS', 'JS'],
-                icon: 'ph-storefront',
-                image: defaultPreviews.store,
-                demoUrl: 'https://example.com',
-                codeUrl: 'https://github.com'
-            },
-            {
-                id: 3,
-                category: 'ui',
-                title: { en: 'Minimalist UI/UX Design System', fa: 'سیستم طراحی UI/UX مینیمال' },
-                desc: {
-                    en: 'Clean, accessible component library and landing pages crafted with modern typography and smooth micro-interactions.',
-                    fa: 'مجموعه کامپوننت‌های تمیز و واکنش‌گرا همراه با تایپوگرافی مدرن و انیمیشن‌های روان رابط کاربری.'
-                },
-                tags: ['UI/UX', 'HTML5', 'CSS3', 'JavaScript'],
-                icon: 'ph-layout',
-                image: defaultPreviews.studio,
-                demoUrl: 'https://example.com',
-                codeUrl: 'https://github.com'
-            },
-            {
-                id: 4,
-                category: 'fullstack',
-                title: { en: 'Developer API & GitHub Dashboard', fa: 'داشبورد مدیریت API و گیت‌هاب' },
-                desc: {
-                    en: 'Clean engineering workspace to monitor repositories, webhook events, and automated deployment status.',
-                    fa: 'محیط کاری مهندسی برای پایش مخازن گیت‌هاب، وب‌هوک‌ها و وضعیت استقرار پروژه‌ها.'
-                },
-                tags: ['Python', 'Git & GitHub', 'Django', 'AI'],
-                icon: 'ph-git-branch',
-                image: defaultPreviews.cms,
-                demoUrl: 'https://example.com',
-                codeUrl: 'https://github.com'
-            }
-        ];
-
-        // ==========================================
-        // ۴. رندر کارت‌های پروژه‌ها و فیلتر
-        // ==========================================
-        let currentFilter = 'all';
-        const gridEl = document.getElementById('projects-grid');
-
-        function renderProjects(filter = 'all') {
-            currentFilter = filter;
-            gridEl.innerHTML = '';
-            const t = translations[currentLang];
-
-            const filtered = filter === 'all'
-                ? projectsData
-                : projectsData.filter(p => p.category === filter);
-
-            filtered.forEach(proj => {
-                const title = typeof proj.title === 'object' ? proj.title[currentLang] : proj.title;
-                const desc = typeof proj.desc === 'object' ? proj.desc[currentLang] : proj.desc;
-                const catLabel = proj.category === 'fullstack' ? t.filterFullstack : t.filterUi;
-                const previewImg = proj.image || defaultPreviews.ai;
-
-                const card = document.createElement('article');
-                card.className = 'minimal-card rounded-3xl overflow-hidden flex flex-col justify-between group';
-
-                card.innerHTML = `
-                    <div>
-                        <div onclick="openPreviewModal(${proj.id})" class="relative w-full aspect-[16/9] overflow-hidden bg-surface border-b border-white/[0.06] cursor-pointer">
-                            <img src="${previewImg}"
-                                 onerror="this.src='${defaultPreviews.ai}'"
-                                 alt="${title}"
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute top-3 start-3">
-                                <span class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-slate-200">${catLabel}</span>
-                            </div>
-                        </div>
-
-                        <div class="p-6">
-                            <div class="flex items-start justify-between gap-4 mb-3">
-                                <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-sky-400 text-lg shrink-0">
-                                    <i class="ph ${proj.icon}"></i>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <a href="${proj.codeUrl}" target="_blank" rel="noopener noreferrer" aria-label="${t.btnSource}" title="${t.btnSource}" class="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition">
-                                        <i class="ph ph-github-logo text-base"></i>
-                                    </a>
-                                    <a href="${proj.demoUrl}" target="_blank" rel="noopener noreferrer" aria-label="${t.btnLiveDemo}" title="${t.btnLiveDemo}" class="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition">
-                                        <i class="ph ph-arrow-up-right text-sm rtl:rotate-[-90deg]"></i>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">${title}</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${desc}</p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6">
-                        <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
-                            <div class="flex flex-wrap gap-1.5">
-                                ${proj.tags.map(tag => `<span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">${tag}</span>`).join('')}
-                            </div>
-                            <button type="button" onclick="openPreviewModal(${proj.id})" class="text-xs font-semibold text-sky-400 hover:text-sky-300 shrink-0 transition">
-                                ${t.btnDetails}
-                            </button>
-                        </div>
-                    </div>
-                `;
-                gridEl.appendChild(card);
-            });
-        }
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('active', 'bg-white', 'text-base');
-                    b.classList.add('text-slate-400');
-                });
-                btn.classList.add('active', 'bg-white', 'text-base');
-                btn.classList.remove('text-slate-400');
-                renderProjects(btn.getAttribute('data-filter'));
-            });
-        });
-
-        // ==========================================
-        // ۵. تغییر عکس پروفایل توسط ادمین
-        // ==========================================
-        const profileUploadInput = document.getElementById('profile-upload-input');
-        const profileImageEl = document.getElementById('profile-image');
-
-        profileUploadInput.addEventListener('change', (e) => {
-            if (!isAdminLoggedIn) {
-                openAdminModal();
-                return;
-            }
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                profileImageEl.src = event.target.result;
-                showToast(translations[currentLang].toastPhoto);
-                // ریست کردن مقدار input تا انتخاب مجدد همان فایل یا فایل دیگر بدون مشکل کار کند
-                e.target.value = '';
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // ==========================================
-        // ۶. سیستم احراز هویت و پنل مدیریت اختصاصی
-        // ==========================================
-        // نام کاربری و رمز عبور شخصی شما (می‌توانید قبل از آپلود روی هاست تغییر دهید)
-        const ADMIN_CREDENTIALS = {
-            username: 'admin',
-            password: '13601359y'
-        };
-        let isAdminLoggedIn = false;
-
-        const adminModal = document.getElementById('admin-modal');
-        const adminLoginView = document.getElementById('admin-login-view');
-        const adminDashboardView = document.getElementById('admin-dashboard-view');
-        const loginErrorMsg = document.getElementById('login-error-msg');
-
-        function openAdminModal() {
-            loginErrorMsg.classList.add('hidden');
-            if (isAdminLoggedIn) {
-                adminLoginView.classList.add('hidden');
-                adminDashboardView.classList.remove('hidden');
-                renderAdminProjectsList();
-            } else {
-                adminLoginView.classList.remove('hidden');
-                adminDashboardView.classList.add('hidden');
-            }
-            adminModal.classList.remove('hidden');
-            adminModal.classList.add('flex');
-        }
-
-        function closeAdminModal() {
-            adminModal.classList.add('hidden');
-            adminModal.classList.remove('flex');
-        }
-
-        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const user = document.getElementById('admin-username').value.trim();
-            const pass = document.getElementById('admin-password').value;
-
-            if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
-                isAdminLoggedIn = true;
-                loginErrorMsg.classList.add('hidden');
-                e.target.reset();
-                updateAdminUIState();
-                adminLoginView.classList.add('hidden');
-                adminDashboardView.classList.remove('hidden');
-                switchAdminTab('add');
-                renderAdminProjectsList();
-                showToast(translations[currentLang].toastLoginSuccess);
-            } else {
-                loginErrorMsg.textContent = translations[currentLang].loginError;
-                loginErrorMsg.classList.remove('hidden');
-            }
-        });
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            updateAdminUIState();
-            closeAdminModal();
-            showToast(translations[currentLang].toastLoggedOut);
-        }
-
-        function updateAdminUIState() {
-            const t = translations[currentLang];
-            const lockIcon = document.getElementById('admin-lock-icon');
-            const navLabel = document.getElementById('admin-nav-label');
-            const heroAdminBtn = document.getElementById('hero-admin-btn');
-            const headerLogoutBtn = document.getElementById('admin-logout-header-btn');
-
-            if (isAdminLoggedIn) {
-                lockIcon.className = 'ph-fill ph-lock-open text-emerald-400 text-sm';
-                navLabel.setAttribute('data-i18n', 'navDashboard');
-                navLabel.textContent = t.navDashboard;
-                heroAdminBtn.classList.remove('hidden');
-                headerLogoutBtn.classList.remove('hidden');
-                headerLogoutBtn.classList.add('inline-flex');
-            } else {
-                lockIcon.className = 'ph ph-lock-simple text-slate-400 text-sm';
-                navLabel.setAttribute('data-i18n', 'navAdmin');
-                navLabel.textContent = t.navAdmin;
-                heroAdminBtn.classList.add('hidden');
-                headerLogoutBtn.classList.add('hidden');
-                headerLogoutBtn.classList.remove('inline-flex');
-            }
-        }
-
-        function switchAdminTab(tab) {
-            const addForm = document.getElementById('add-project-form');
-            const manageTab = document.getElementById('admin-manage-tab');
-            const btnAdd = document.getElementById('tab-btn-add');
-            const btnManage = document.getElementById('tab-btn-manage');
-
-            if (tab === 'add') {
-                addForm.classList.remove('hidden');
-                manageTab.classList.add('hidden');
-                btnAdd.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-white text-base transition';
-                btnManage.className = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
-            } else {
-                addForm.classList.add('hidden');
-                manageTab.classList.remove('hidden');
-                btnManage.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-white text-base transition';
-                btnAdd.className = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
-                renderAdminProjectsList();
-            }
-        }
-
-        function renderAdminProjectsList() {
-            const listEl = document.getElementById('admin-projects-list');
-            listEl.innerHTML = '';
-            projectsData.forEach(proj => {
-                const title = typeof proj.title === 'object' ? proj.title[currentLang] : proj.title;
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]';
-                row.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${proj.image || defaultPreviews.ai}" class="w-10 h-7 rounded-lg object-cover shrink-0">
-                        <span class="text-xs font-medium text-slate-200 truncate">${title}</span>
-                    </div>
-                    <button type="button" onclick="deleteProject(${proj.id})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="Delete">
-                        <i class="ph ph-trash text-sm"></i>
-                    </button>
-                `;
-                listEl.appendChild(row);
-            });
-        }
-
-        function deleteProject(id) {
-            if (!isAdminLoggedIn) return;
-            const idx = projectsData.findIndex(p => p.id === id);
-            if (idx !== -1) {
-                projectsData.splice(idx, 1);
-                renderProjects(currentFilter);
-                renderAdminProjectsList();
-                showToast(translations[currentLang].toastProjDeleted);
-            }
-        }
-
-        // مودال پیش‌نمایش جزئیات پروژه
-        const previewModal = document.getElementById('preview-modal');
-        function openPreviewModal(id) {
-            const proj = projectsData.find(p => p.id === id);
-            if (!proj) return;
-            const t = translations[currentLang];
-            const title = typeof proj.title === 'object' ? proj.title[currentLang] : proj.title;
-            const desc = typeof proj.desc === 'object' ? proj.desc[currentLang] : proj.desc;
-            const previewImg = proj.image || defaultPreviews.ai;
-
-            document.getElementById('modal-content').innerHTML = `
-                <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-surface border border-white/10 mt-2">
-                    <img src="${previewImg}" onerror="this.src='${defaultPreviews.ai}'" alt="${title}" class="w-full h-full object-cover">
-                </div>
-                <div class="flex items-center gap-3 pt-1">
-                    <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 text-xl shrink-0">
-                        <i class="ph ${proj.icon}"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">${title}</h3>
-                </div>
-                <p class="text-sm text-slate-400 leading-relaxed">${desc}</p>
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${proj.tags.map(tag => `<span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-slate-300">${tag}</span>`).join('')}
-                </div>
-                <div class="flex items-center gap-3 pt-3">
-                    <a href="${proj.demoUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-white text-base font-bold text-xs text-center hover:bg-slate-200 transition">
-                        ${t.btnLiveDemo}
-                    </a>
-                    <a href="${proj.codeUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl minimal-card text-white font-semibold text-xs hover:border-white/30 transition inline-flex items-center gap-1.5">
-                        <i class="ph ph-github-logo text-sm"></i>
-                        <span>${t.btnSource}</span>
-                    </a>
-                </div>
-            `;
-            previewModal.classList.remove('hidden');
-            previewModal.classList.add('flex');
-        }
-        function closePreviewModal() {
-            previewModal.classList.add('hidden');
-            previewModal.classList.remove('flex');
-        }
-
-        // آپلود و پیش‌نمایش تصویر در مودال افزودن پروژه
-        let uploadedProjectImageData = '';
-        const projImageFileInput = document.getElementById('proj-image-file');
-        const projImageUrlInput = document.getElementById('proj-image-url');
-        const projPreviewBox = document.getElementById('proj-image-preview-box');
-        const projPreviewImg = document.getElementById('proj-image-preview');
-
-        projImageFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    uploadedProjectImageData = event.target.result;
-                    projPreviewImg.src = uploadedProjectImageData;
-                    projPreviewBox.classList.remove('hidden');
-                    projImageUrlInput.value = '';
-                };
-                reader.readAsDataURL(file);
-            }
-            // ریست مقدار ورودی تا در دفعات بعدی هم انتخاب فایل بدون مشکل عمل کند
-            e.target.value = '';
-        });
-
-        projImageUrlInput.addEventListener('input', (e) => {
-            const url = e.target.value.trim();
-            if (url) {
-                uploadedProjectImageData = '';
-                projPreviewImg.src = url;
-                projPreviewBox.classList.remove('hidden');
-            } else if (!uploadedProjectImageData) {
-                projPreviewBox.classList.add('hidden');
-            }
-        });
-
-        function clearProjectImageUpload() {
-            uploadedProjectImageData = '';
-            projImageFileInput.value = '';
-            projImageUrlInput.value = '';
-            projPreviewImg.src = '';
-            projPreviewBox.classList.add('hidden');
-        }
-
-        document.getElementById('add-project-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!isAdminLoggedIn) return;
-
-            const title = document.getElementById('proj-title').value.trim();
-            const category = document.getElementById('proj-category').value;
-            const desc = document.getElementById('proj-desc').value.trim();
-            const tags = document.getElementById('proj-tags').value.split(',').map(s => s.trim()).filter(Boolean);
-            const liveLink = document.getElementById('proj-link').value.trim() || 'https://github.com';
-            const sourceLink = document.getElementById('proj-source-link').value.trim() || liveLink;
-            const customImg = uploadedProjectImageData || projImageUrlInput.value.trim() || (category === 'fullstack' ? defaultPreviews.ai : defaultPreviews.store);
-
-            projectsData.unshift({
-                id: Date.now(),
-                category,
-                title: { en: title, fa: title },
-                desc: { en: desc, fa: desc },
-                tags: tags.length ? tags : ['Web'],
-                icon: 'ph-globe',
-                image: customImg,
-                demoUrl: liveLink,
-                codeUrl: sourceLink
-            });
-
-            renderProjects(currentFilter);
-            closeAdminModal();
-            e.target.reset();
-            clearProjectImageUpload();
-            showToast(translations[currentLang].toastProjAdded);
-        });
-
-        [previewModal, adminModal].forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }
-            });
-        });
-
-        // ==========================================
-        // ۷. انیمیشن تایپینگ و اسکرول
-        // ==========================================
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingEl = document.getElementById('typing-text');
-
-        function typeLoop() {
-            const roles = translations[currentLang].roles;
-            const current = roles[roleIndex % roles.length];
-
-            if (isDeleting) {
-                typingEl.textContent = current.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingEl.textContent = current.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let delay = isDeleting ? 40 : 75;
-            if (!isDeleting && charIndex === current.length) {
-                delay = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                delay = 350;
-            }
-            setTimeout(typeLoop, delay);
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // منوی موبایل
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            mobileMenu.classList.toggle('flex');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.classList.remove('flex');
-            });
-        });
-
-        // کپی ایمیل و Toast
-        function copyEmail() {
-            const temp = document.createElement('input');
-            temp.value = 'hello@portfolio.dev';
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast(translations[currentLang].toastEmail);
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
-        }
-
-        window.onload = function() {
-            applyLanguage('en');
-            typeLoop();
-        };
-    </script>
+    <script src="script.js"></script>
+    
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+        
+   
