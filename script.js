@@ -53,7 +53,7 @@ tailwind.config = {
                 desc: 'A modern Amazon-style e-commerce platform featuring AI-powered translations in six languages, delivering a seamless multilingual shopping experience worldwide.',
                 tags: ['Django', 'Python', 'HTML/CSS', 'JS', 'API'],
                 icon: 'ph-storefront',
-                image: 'phone.jpg',
+                image: 'shop.png',
                 demoUrl: 'https://shop-2-neoo.onrender.com/',
                 codeUrl: 'https://github.com/Yasin-sh01/Shop.git'
             },
