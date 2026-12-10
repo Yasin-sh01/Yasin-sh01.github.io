@@ -57,6 +57,17 @@ tailwind.config = {
                 demoUrl: 'https://shop-2-neoo.onrender.com/',
                 codeUrl: 'https://github.com/Yasin-sh01/Shop.git'
             },
+            {
+                id: 4,
+                category: 'static',
+                title: 'ATELIER NOIR',
+                desc: 'A modern, RTL e-commerce frontend for apparel (**ATELIER NOIR**) featuring an interactive clothing rack menu, pendulum hover animations, multi-layered garment vector graphics, and all essential online store pages.',
+                tags: ['HTML/CSS', 'JS'],
+                icon: 'ph-storefront',
+                image: 'online shop.jpg',
+                demoUrl: 'https://yasin-sh01.github.io/online-shop-static/',
+                codeUrl: 'https://github.com/Yasin-sh01/online-shop-static.git'
+            },
             
         ];
 
