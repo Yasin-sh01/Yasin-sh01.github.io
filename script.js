@@ -64,7 +64,7 @@ tailwind.config = {
                 desc: 'A modern, RTL e-commerce frontend for apparel (**ATELIER NOIR**) featuring an interactive clothing rack menu, pendulum hover animations, multi-layered garment vector graphics, and all essential online store pages.',
                 tags: ['HTML/CSS', 'JS'],
                 icon: 'ph-storefront',
-                image: 'online shop.jpg',
+                image: 'online shop.png',
                 demoUrl: 'https://yasin-sh01.github.io/online-shop-static/',
                 codeUrl: 'https://github.com/Yasin-sh01/online-shop-static.git'
             },
